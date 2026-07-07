@@ -1,13 +1,16 @@
 require('dotenv').config();
 const express = require('express');
 const connection = require('./config/database');
+const purchaseRequestRoutes = require('./routes/purchaseRequestRoutes');
 
 //models
 require('./models/PurchaseRequest')
 
 const app = express();
+app.use(express.json())
 
 app.get('/api/health', (req, res) => res.json({status: 'ok'}));
+app.use('/api/purchase-requests', purchaseRequestRoutes);
 
 const PORT = process.env.PORT || 4000;
 
