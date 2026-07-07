@@ -1,6 +1,9 @@
 require('dotenv').config();
 const express = require('express');
-const sequelize = require('./config/database');
+const connection = require('./config/database');
+
+//models
+require('./models/PurchaseRequest')
 
 const app = express();
 
@@ -8,10 +11,10 @@ app.get('/api/health', (req, res) => res.json({status: 'ok'}));
 
 const PORT = process.env.PORT || 4000;
 
-sequelize.
-    authenticate()
+connection.
+    sync({alter: true})
     .then(() => {
-        console.log("Conectado ao MySQL com sucesso");
+        console.log("Banco sincronizado com sucesso!");
         app.listen(PORT, () => {
             console.log(`Servidor rodando na porta: ${PORT}`);
         });
