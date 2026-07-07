@@ -1,13 +1,14 @@
-const PurchaseRequest = require('../models/PurchaseRequest');
+const { PurchaseRequest, Department } = require('../models');
 
 exports.create = async (req, res) => {
     try {
-        const { itemName, quantity, estimatedValue } = req.body;
+        const { itemName, quantity, estimatedValue, departmentId } = req.body;
 
         const request = await PurchaseRequest.create({
             itemName,
             quantity,
-            estimatedValue
+            estimatedValue,
+            departmentId
         });
 
         res.status(201).json(request);
@@ -17,6 +18,9 @@ exports.create = async (req, res) => {
 }
 
 exports.list = async (req, res) => {
-    const requests = await PurchaseRequest.findAll({ order: [['createdAt', 'DESC']] });
+    const requests = await PurchaseRequest.findAll({ 
+        include: [Department],
+        order: [['createdAt', 'DESC']],
+    });
     res.json(requests); 
 }

@@ -1,10 +1,7 @@
 require('dotenv').config();
 const express = require('express');
-const connection = require('./config/database');
+const { connection } = require('./models');
 const purchaseRequestRoutes = require('./routes/purchaseRequestRoutes');
-
-//models
-require('./models/PurchaseRequest')
 
 const app = express();
 app.use(express.json())
