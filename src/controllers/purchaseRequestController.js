@@ -59,3 +59,22 @@ exports.remove = async (req, res) => {
         res.status(500).json({ error: err.message });
     }
 }
+
+exports.approve = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { decision } = req.body;
+
+        const request = await PurchaseRequest.findByPk(id);
+        if(!request) {
+            return res.status(404).json({ error: 'Solicitação não encontrada' });
+        }
+
+        request.status = decision === 'aprovado' ? 'aprovado' : 'recusado';
+        await request.save();
+
+        res.json(request);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+}

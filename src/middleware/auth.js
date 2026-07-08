@@ -17,4 +17,13 @@ function authenticate(req, res, next) {
     }
 }
 
-module.exports = { authenticate };
+function authorize(...roles) {
+    return (req, res, next) => {
+        if(!roles.includes(req.user.role)) {
+            return res.status(403).json({ error: 'Sem permissão para esta ação' });
+        }
+        next();
+    };
+}
+
+module.exports = { authenticate, authorize };
