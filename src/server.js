@@ -2,17 +2,19 @@ require('dotenv').config();
 const express = require('express');
 const { connection } = require('./models');
 const purchaseRequestRoutes = require('./routes/purchaseRequestRoutes');
+const authRoutes = require('./routes/authRoutes');
 
 const app = express();
 app.use(express.json())
 
 app.get('/api/health', (req, res) => res.json({status: 'ok'}));
 app.use('/api/purchase-requests', purchaseRequestRoutes);
+app.use('/api/auth', authRoutes);
 
 const PORT = process.env.PORT || 4000;
 
 connection.
-    sync()
+    sync({ alter: true })
     .then(() => {
         console.log("Banco sincronizado com sucesso!");
         app.listen(PORT, () => {
