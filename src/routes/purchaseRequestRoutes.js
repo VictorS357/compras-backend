@@ -3,8 +3,8 @@ const router = express.Router();
 const controller = require('../controllers/purchaseRequestController');
 const { authenticate, authorize } = require('../middleware/auth');
 
-router.get('/', authenticate, controller.create);
-router.post('/', authenticate, controller.list);
+router.post('/', authenticate, controller.create);
+router.get('/', authenticate, controller.list);
 router.patch('/:id', authenticate, controller.update);
 router.delete('/:id', authenticate, controller.remove);
 router.patch('/:id/approve', authenticate, authorize('gestor'), controller.approve);
