@@ -12,7 +12,7 @@ app.use('/api/purchase-requests', purchaseRequestRoutes);
 const PORT = process.env.PORT || 4000;
 
 connection.
-    sync({alter: true})
+    sync()
     .then(() => {
         console.log("Banco sincronizado com sucesso!");
         app.listen(PORT, () => {
